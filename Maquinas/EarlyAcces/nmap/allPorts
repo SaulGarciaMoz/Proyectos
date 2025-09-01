@@ -1,0 +1,5 @@
+# Nmap 7.94SVN scan initiated Tue Jan  7 20:25:28 2025 as: /usr/lib/nmap/nmap --privileged -p- --open -sS --min-rate 5000 -vvv -n -Pn -oG allPorts 10.10.11.110
+# Ports scanned: TCP(65535;1-65535) UDP(0;) SCTP(0;) PROTOCOLS(0;)
+Host: 10.10.11.110 ()	Status: Up
+Host: 10.10.11.110 ()	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: closed (65532)
+# Nmap done at Tue Jan  7 20:25:42 2025 -- 1 IP address (1 host up) scanned in 13.79 seconds

@@ -1,0 +1,4 @@
+# Nmap 7.94SVN scan initiated Mon Mar 31 19:18:39 2025 as: /usr/lib/nmap/nmap --privileged -p- --open --min-rate 5000 -n -Pn -oG allPorts 10.10.105.199
+Host: 10.10.105.199 ()	Status: Up
+Host: 10.10.105.199 ()	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 443/open/tcp//https///, 3306/open/tcp//mysql///	Ignored State: closed (65531)
+# Nmap done at Mon Mar 31 19:18:55 2025 -- 1 IP address (1 host up) scanned in 15.27 seconds

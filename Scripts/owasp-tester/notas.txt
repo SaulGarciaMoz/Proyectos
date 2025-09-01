@@ -1,0 +1,14 @@
+vamos a iniciar con la integracion de inteligencia artificial al modelo para que encuntre automaticamente las vulnerabilidades y sepa si una via es prometedora o no.
+utilizaremos modelos preentrenados y transfer learning
+
+Objetivo del primer analyzer.py
+Crear un módulo que:
+
+Reciba una respuesta HTTP
+
+Sepa qué tipo de prueba se hizo ("sqli", "xss", etc.)
+
+Devuelva si es potencialmente vulnerable
+
+Diga por qué lo considera vulnerable (evidencia textual)
+
