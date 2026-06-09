@@ -1,0 +1,116 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif">
+  <!-- Background -->
+  <rect width="900" height="520" fill="#F0F4F8"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="190" height="520" fill="#1E293B"/>
+  <text x="95" y="38" text-anchor="middle" fill="white" font-size="14" font-weight="700">⚕ MedDiag</text>
+  <text x="95" y="56" text-anchor="middle" fill="#94A3B8" font-size="10">● Admin Sistema</text>
+  <rect x="14" y="66" width="162" height="1" fill="#334155"/>
+
+  <text x="24" y="92" fill="#94A3B8" font-size="12">👤  Usuarios</text>
+  <text x="24" y="116" fill="#94A3B8" font-size="12">🩺  Médicos</text>
+  <rect x="8" y="124" width="174" height="26" rx="6" fill="#1D4ED8"/>
+  <text x="24" y="141" fill="white" font-size="12" font-weight="700">🦠  Enfermedades</text>
+  <text x="24" y="166" fill="#94A3B8" font-size="12">🔬  Signos</text>
+  <text x="24" y="190" fill="#94A3B8" font-size="12">💊  Síntomas</text>
+
+  <!-- Header -->
+  <rect x="205" y="16" width="678" height="44" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="225" y="44" fill="#1E293B" font-size="15" font-weight="700">Catálogo de Enfermedades</text>
+  <rect x="648" y="24" width="122" height="28" rx="6" fill="#3B82F6"/>
+  <text x="709" y="42" text-anchor="middle" fill="white" font-size="11" font-weight="700">+ Nueva enfermedad</text>
+
+  <!-- Table -->
+  <rect x="205" y="72" width="678" height="36" rx="0" fill="#1E293B"/>
+  <text x="225" y="95" fill="white" font-size="11" font-weight="700">Nombre</text>
+  <text x="410" y="95" fill="white" font-size="11" font-weight="700">CIE-10</text>
+  <text x="480" y="95" fill="white" font-size="11" font-weight="700">Categoría</text>
+  <text x="620" y="95" fill="white" font-size="11" font-weight="700">Signos</text>
+  <text x="690" y="95" fill="white" font-size="11" font-weight="700">Acciones</text>
+
+  <!-- Row 1 -->
+  <rect x="205" y="108" width="678" height="36" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="131" fill="#1E293B" font-size="11">Neumonía bacteriana</text>
+  <rect x="400" y="116" width="36" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="418" y="129" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700">J18</text>
+  <text x="480" y="131" fill="#1E293B" font-size="11">Respiratoria</text>
+  <text x="624" y="131" fill="#64748B" font-size="11">4 signos</text>
+  <rect x="690" y="118" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="132" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="118" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="132" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Row 2 -->
+  <rect x="205" y="144" width="678" height="36" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="167" fill="#1E293B" font-size="11">COVID-19</text>
+  <rect x="400" y="152" width="44" height="18" rx="4" fill="#FFF7ED"/>
+  <text x="422" y="165" text-anchor="middle" fill="#C2410C" font-size="10" font-weight="700">U07.1</text>
+  <text x="480" y="167" fill="#1E293B" font-size="11">Infecciosa</text>
+  <text x="624" y="167" fill="#64748B" font-size="11">3 signos</text>
+  <rect x="690" y="154" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="168" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="154" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="168" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Row 3 -->
+  <rect x="205" y="180" width="678" height="36" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="203" fill="#1E293B" font-size="11">Influenza</text>
+  <rect x="400" y="188" width="36" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="418" y="201" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700">J11</text>
+  <text x="480" y="203" fill="#1E293B" font-size="11">Respiratoria</text>
+  <text x="624" y="203" fill="#64748B" font-size="11">2 signos</text>
+  <rect x="690" y="190" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="204" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="190" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="204" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Row 4 -->
+  <rect x="205" y="216" width="678" height="36" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="239" fill="#1E293B" font-size="11">Diabetes tipo 2</text>
+  <rect x="400" y="224" width="36" height="18" rx="4" fill="#F0FDF4"/>
+  <text x="418" y="237" text-anchor="middle" fill="#166534" font-size="10" font-weight="700">E11</text>
+  <text x="480" y="239" fill="#1E293B" font-size="11">Metabólica</text>
+  <text x="624" y="239" fill="#64748B" font-size="11">2 signos</text>
+  <rect x="690" y="226" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="240" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="226" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="240" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Row 5 -->
+  <rect x="205" y="252" width="678" height="36" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="275" fill="#1E293B" font-size="11">Hipertensión arterial</text>
+  <rect x="400" y="260" width="36" height="18" rx="4" fill="#FFF1F2"/>
+  <text x="418" y="273" text-anchor="middle" fill="#9F1239" font-size="10" font-weight="700">I10</text>
+  <text x="480" y="275" fill="#1E293B" font-size="11">Cardiovascular</text>
+  <text x="624" y="275" fill="#64748B" font-size="11">1 signo</text>
+  <rect x="690" y="262" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="276" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="262" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="276" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Row 6 -->
+  <rect x="205" y="288" width="678" height="36" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="225" y="311" fill="#1E293B" font-size="11">Migraña</text>
+  <rect x="400" y="296" width="36" height="18" rx="4" fill="#FAF5FF"/>
+  <text x="418" y="309" text-anchor="middle" fill="#6B21A8" font-size="10" font-weight="700">G43</text>
+  <text x="480" y="311" fill="#1E293B" font-size="11">Neurológica</text>
+  <text x="624" y="311" fill="#64748B" font-size="11">0 signos</text>
+  <rect x="690" y="298" width="50" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="715" y="312" text-anchor="middle" fill="#1D4ED8" font-size="10">✏ Editar</text>
+  <rect x="748" y="298" width="50" height="20" rx="4" fill="#FEF2F2"/>
+  <text x="773" y="312" text-anchor="middle" fill="#DC2626" font-size="10">🗑 Borrar</text>
+
+  <!-- Stats footer -->
+  <rect x="205" y="360" width="160" height="60" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="285" y="386" text-anchor="middle" fill="#64748B" font-size="10">Enfermedades totales</text>
+  <text x="285" y="408" text-anchor="middle" fill="#1E293B" font-size="24" font-weight="700">8</text>
+
+  <rect x="380" y="360" width="160" height="60" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="460" y="386" text-anchor="middle" fill="#64748B" font-size="10">Signos registrados</text>
+  <text x="460" y="408" text-anchor="middle" fill="#1E293B" font-size="24" font-weight="700">8</text>
+
+  <rect x="555" y="360" width="160" height="60" rx="8" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="635" y="386" text-anchor="middle" fill="#64748B" font-size="10">Síntomas registrados</text>
+  <text x="635" y="408" text-anchor="middle" fill="#1E293B" font-size="24" font-weight="700">12</text>
+</svg>

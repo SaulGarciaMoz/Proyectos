@@ -1,0 +1,38 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ── Entornos virtuales ────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Base de datos (generada automáticamente al ejecutar) ──
+# Descomenta la línea de abajo si NO quieres versionar la BD.
+# La BD de demo se regenera sola desde schema.sql.
+# db/meddiag.db
+
+# ── IDEs ──────────────────────────────────────────────────
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── macOS ─────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Windows ───────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ── Logs y temporales ─────────────────────────────────────
+*.log
+*.tmp
+*.bak

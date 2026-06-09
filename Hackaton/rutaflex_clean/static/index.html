@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RutaFlex · Panel de Simulación</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#070F1C;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.shell{background:#0D1B2A;border-radius:14px;overflow:hidden;font-size:13px;width:100%;max-width:820px;border:0.5px solid rgba(255,255,255,0.08);}
+.topbar{background:#0A1628;border-bottom:0.5px solid rgba(255,255,255,0.08);padding:11px 18px;display:flex;align-items:center;gap:10px;}
+.logo{color:#06B6D4;font-weight:600;font-size:16px;}
+.badge{background:rgba(6,182,212,0.12);color:#06B6D4;border:0.5px solid rgba(6,182,212,0.3);border-radius:4px;padding:2px 9px;font-size:10px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#1D9E75;margin-left:auto;animation:pulse 2s infinite;}
+.status-txt{color:rgba(255,255,255,0.3);font-size:10px;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.main{display:grid;grid-template-columns:1fr 215px;min-height:370px;}
+.map-area{padding:16px;border-right:0.5px solid rgba(255,255,255,0.08);}
+.map-label{color:rgba(255,255,255,0.3);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.sidebar{padding:13px;display:flex;flex-direction:column;gap:10px;}
+.panel-title{color:rgba(255,255,255,0.35);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.route-ctrl{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;}
+.route-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.rdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:background 0.3s;}
+.rname{color:rgba(255,255,255,0.75);font-size:12px;font-weight:500;margin-left:7px;}
+.pct-badge{font-size:11px;font-weight:500;border-radius:4px;padding:1px 7px;transition:all 0.3s;}
+.srow{display:flex;align-items:center;gap:7px;}
+.srow span{color:rgba(255,255,255,0.25);font-size:10px;}
+.srow input[type=range]{flex:1;height:3px;cursor:pointer;}
+.divider{border:none;border-top:0.5px solid rgba(255,255,255,0.08);}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.stat{background:rgba(255,255,255,0.04);border-radius:7px;padding:8px;text-align:center;}
+.stat-val{font-size:22px;font-weight:600;transition:color 0.3s;}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;}
+.btn-sim{background:rgba(6,182,212,0.12);border:0.5px solid rgba(6,182,212,0.4);border-radius:7px;color:#06B6D4;font-size:12px;padding:8px 10px;cursor:pointer;width:100%;font-family:inherit;transition:background 0.15s;font-weight:500;margin-bottom:6px;}
+.btn-sim:hover{background:rgba(6,182,212,0.22);}
+.btn-sim:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-reset{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.12);border-radius:7px;color:rgba(255,255,255,0.4);font-size:11px;padding:5px 10px;cursor:pointer;width:100%;font-family:inherit;}
+.btn-reset:hover{background:rgba(255,255,255,0.08);}
+.threshold-row{display:flex;align-items:center;gap:7px;}
+.threshold-row input[type=range]{flex:1;height:3px;accent-color:#06B6D4;cursor:pointer;}
+.log-area{background:#0A1628;border-top:0.5px solid rgba(255,255,255,0.08);padding:10px 16px;}
+.log-title{color:rgba(255,255,255,0.3);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.log-entries{display:flex;flex-direction:column;gap:3px;max-height:60px;overflow:hidden;}
+.log-entry{font-size:10.5px;color:rgba(255,255,255,0.4);font-family:'SF Mono','Fira Code',monospace;}
+.log-entry .ts{color:#06B6D4;}
+.log-entry .action{color:#1D9E75;}
+.log-entry .alerta{color:#E24B4A;}
+.scroll-section{border-top:0.5px solid rgba(255,255,255,0.08);background:#0A1628;padding:11px 16px 14px;}
+.scroll-label{color:rgba(255,255,255,0.3);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px;}
+.scroll-track{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;}
+.scroll-track::-webkit-scrollbar{height:3px;}
+.scroll-track::-webkit-scrollbar-track{background:rgba(255,255,255,0.05);border-radius:2px;}
+.scroll-track::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.18);border-radius:2px;}
+.feat-card{flex-shrink:0;width:140px;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:9px;padding:11px;scroll-snap-align:start;}
+.feat-card.future{opacity:0.45;}
+.feat-icon-wrap{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.feat-name{font-size:11.5px;font-weight:600;color:rgba(255,255,255,0.72);margin-bottom:4px;}
+.feat-desc{font-size:10px;color:rgba(255,255,255,0.3);line-height:1.45;}
+.feat-tag{display:inline-block;margin-top:7px;font-size:9px;border-radius:3px;padding:1px 6px;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <span class="logo">RutaFlex</span>
+    <span class="badge">Panel de simulación</span>
+    <div class="status-dot" id="statusDot"></div>
+    <span class="status-txt" id="statusTxt">conectando...</span>
+  </div>
+
+  <div class="main">
+    <div class="map-area">
+      <div class="map-label">Mapa esquemático · zona centro</div>
+      <svg id="mapSvg" width="100%" viewBox="0 0 400 295" style="display:block;">
+        <line id="lineA" x1="202" y1="128" x2="202" y2="36" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="stopA1" cx="202" cy="90" r="5" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="stopA2" cx="202" cy="50" r="5" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="endA" cx="202" cy="30" r="7" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <text x="216" y="94" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada A2</text>
+        <text x="216" y="54" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada A1</text>
+        <text x="216" y="33" font-size="9" fill="#1D9E75" id="labelA" font-weight="bold" font-family="sans-serif">Ruta A</text>
+
+        <line id="lineB" x1="180" y1="152" x2="44" y2="232" stroke="#1D9E75" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="stopB1" cx="130" cy="182" r="5" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="stopB2" cx="76" cy="217" r="5" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="endB" cx="44" cy="238" r="7" fill="#1D9E75" stroke="#0D1B2A" stroke-width="1.5"/>
+        <text x="136" y="178" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada B2</text>
+        <text x="60" y="215" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada B1</text>
+        <text x="14" y="258" font-size="9" fill="#1D9E75" id="labelB" font-weight="bold" font-family="sans-serif">Ruta B</text>
+
+        <line id="lineC" x1="224" y1="152" x2="358" y2="232" stroke="#BA7517" stroke-width="3.5" stroke-linecap="round"/>
+        <circle id="stopC1" cx="272" cy="180" r="5" fill="#BA7517" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="stopC2" cx="324" cy="215" r="5" fill="#BA7517" stroke="#0D1B2A" stroke-width="1.5"/>
+        <circle id="endC" cx="356" cy="238" r="7" fill="#BA7517" stroke="#0D1B2A" stroke-width="1.5"/>
+        <text x="278" y="176" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada C2</text>
+        <text x="285" y="215" font-size="8" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Parada C1</text>
+        <text x="340" y="258" font-size="9" fill="#BA7517" id="labelC" font-weight="bold" font-family="sans-serif">Ruta C</text>
+
+        <rect x="178" y="127" width="48" height="44" rx="6" fill="#0D2744" stroke="rgba(6,182,212,0.5)" stroke-width="1"/>
+        <text x="202" y="145" text-anchor="middle" font-size="8" fill="#06B6D4" font-family="sans-serif">TERM.</text>
+        <text x="202" y="157" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.4)" font-family="sans-serif">central</text>
+
+        <g id="busB" style="display:none;">
+          <rect x="194" y="158" width="16" height="10" rx="2" fill="#06B6D4"/>
+          <rect x="196" y="160" width="4" height="4" rx="0.5" fill="rgba(0,0,0,0.3)"/>
+          <rect x="202" y="160" width="4" height="4" rx="0.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="197" cy="169" r="1.5" fill="#0A1628"/>
+          <circle cx="207" cy="169" r="1.5" fill="#0A1628"/>
+        </g>
+        <g id="busC" style="display:none;">
+          <rect x="194" y="158" width="16" height="10" rx="2" fill="#06B6D4"/>
+          <rect x="196" y="160" width="4" height="4" rx="0.5" fill="rgba(0,0,0,0.3)"/>
+          <rect x="202" y="160" width="4" height="4" rx="0.5" fill="rgba(0,0,0,0.3)"/>
+          <circle cx="197" cy="169" r="1.5" fill="#0A1628"/>
+          <circle cx="207" cy="169" r="1.5" fill="#0A1628"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="sidebar">
+      <div>
+        <div class="panel-title">Control de saturación</div>
+        <div class="route-ctrl" style="margin-bottom:8px;">
+          <div class="route-header">
+            <div style="display:flex;align-items:center;"><div class="rdot" id="dotA" style="background:#1D9E75;"></div><span class="rname">Ruta A</span></div>
+            <span class="pct-badge" id="badgeA" style="background:rgba(29,158,117,0.15);color:#1D9E75;">22%</span>
+          </div>
+          <div class="srow"><span>0</span><input type="range" min="0" max="100" value="22" step="1" id="sliderA" style="accent-color:#1D9E75;"><span>100</span></div>
+        </div>
+        <div class="route-ctrl" style="margin-bottom:8px;">
+          <div class="route-header">
+            <div style="display:flex;align-items:center;"><div class="rdot" id="dotB" style="background:#1D9E75;"></div><span class="rname">Ruta B</span></div>
+            <span class="pct-badge" id="badgeB" style="background:rgba(29,158,117,0.15);color:#1D9E75;">35%</span>
+          </div>
+          <div class="srow"><span>0</span><input type="range" min="0" max="100" value="35" step="1" id="sliderB" style="accent-color:#1D9E75;"><span>100</span></div>
+        </div>
+        <div class="route-ctrl">
+          <div class="route-header">
+            <div style="display:flex;align-items:center;"><div class="rdot" id="dotC" style="background:#BA7517;"></div><span class="rname">Ruta C</span></div>
+            <span class="pct-badge" id="badgeC" style="background:rgba(186,117,23,0.15);color:#BA7517;">58%</span>
+          </div>
+          <div class="srow"><span>0</span><input type="range" min="0" max="100" value="58" step="1" id="sliderC" style="accent-color:#BA7517;"><span>100</span></div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div>
+        <div class="panel-title">Umbral de activación</div>
+        <div class="threshold-row" style="margin-bottom:4px;">
+          <input type="range" min="50" max="95" value="75" step="1" id="sliderT">
+          <span style="color:#06B6D4;font-size:12px;font-weight:600;min-width:32px;" id="badgeT">75%</span>
+        </div>
+        <div style="color:rgba(255,255,255,0.25);font-size:10px;">umbral del motor de inferencia</div>
+      </div>
+      <hr class="divider">
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-val" style="color:#06B6D4;" id="statRedist">0</div>
+          <div class="stat-lbl">redistribuidos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="statSaturadas" style="color:#1D9E75;">0</div>
+          <div class="stat-lbl">rutas críticas</div>
+        </div>
+      </div>
+      <button class="btn-sim" id="btnSim">Simular hora pico</button>
+      <button class="btn-reset" id="btnReset">Reiniciar sistema</button>
+    </div>
+  </div>
+
+  <div class="log-area">
+    <div class="log-title">
+      Registro del motor de inferencia
+      <span style="color:rgba(255,255,255,0.2);font-size:9px;">· actualiza en tiempo real desde Python</span>
+    </div>
+    <div class="log-entries" id="logEntries">
+      <div class="log-entry"><span class="ts">--:--</span> — Conectando con el servidor Flask...</div>
+    </div>
+  </div>
+
+  <div class="scroll-section">
+    <div class="scroll-label">Próximas funciones · desliza →</div>
+    <div class="scroll-track">
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:rgba(29,158,117,0.12);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="#1D9E75" stroke-width="1.4"/><path d="M8 5.5V8l1.5 1.5" stroke="#1D9E75" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feat-name">Ocupación en tiempo real</div>
+        <div class="feat-desc">El pasajero ve qué tan lleno viene su camión antes de llegar a la parada</div>
+        <span class="feat-tag" style="background:rgba(29,158,117,0.12);color:#1D9E75;">app · fase 1</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:rgba(55,138,221,0.12);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="2.5" stroke="#378ADD" stroke-width="1.4"/><path d="M4 13c0-2.21 1.79-4 4-4s4 1.79 4 4" stroke="#378ADD" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#378ADD"/></svg>
+        </div>
+        <div class="feat-name">Dónde viene mi camión</div>
+        <div class="feat-desc">Ve en el mapa la posición exacta de tu camión y cuánto tarda en llegar</div>
+        <span class="feat-tag" style="background:rgba(55,138,221,0.12);color:#378ADD;">app · fase 1</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap" style="background:rgba(124,58,237,0.12);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#7C3AED" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feat-name">Redistribución automática</div>
+        <div class="feat-desc">El sistema reasigna camiones sin intervención humana al detectar saturación</div>
+        <span class="feat-tag" style="background:rgba(124,58,237,0.12);color:#7C3AED;">core · fase 1</span>
+      </div>
+      <div class="feat-card future">
+        <div class="feat-icon-wrap" style="background:rgba(6,182,212,0.1);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="9" r="1.5" stroke="#06B6D4" stroke-width="1.2"/><circle cx="8" cy="8" r="1.5" stroke="#06B6D4" stroke-width="1.2"/><circle cx="11" cy="9" r="1.5" stroke="#06B6D4" stroke-width="1.2"/><path d="M2 12c0-1 1-2 3-2s3 1 3 1 1-1 3-1 3 1 3 2" stroke="#06B6D4" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feat-name">Detección de ocupación</div>
+        <div class="feat-desc">Detecta densidad GPS a bordo y aglomeración en paradas automáticamente</div>
+        <span class="feat-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);">automático · fase 2</span>
+      </div>
+      <div class="feat-card future">
+        <div class="feat-icon-wrap" style="background:rgba(186,117,23,0.12);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="5" width="12" height="8" rx="1.5" stroke="#BA7517" stroke-width="1.4"/><path d="M5 5V4a3 3 0 016 0v1" stroke="#BA7517" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feat-name">Pago NFC</div>
+        <div class="feat-desc">Acerca el teléfono al lector para pagar sin efectivo ni tarjeta</div>
+        <span class="feat-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);">fase 2</span>
+      </div>
+      <div class="feat-card future">
+        <div class="feat-icon-wrap" style="background:rgba(6,182,212,0.1);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="#06B6D4" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="#06B6D4" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="#06B6D4" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="#06B6D4" stroke-width="1.4"/></svg>
+        </div>
+        <div class="feat-name">Dashboard operador</div>
+        <div class="feat-desc">Panel web para que el operador vea todas las rutas y unidades en tiempo real</div>
+        <span class="feat-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);">fase 2</span>
+      </div>
+      <div class="feat-card future">
+        <div class="feat-icon-wrap" style="background:rgba(29,158,117,0.1);">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 11s1.5-2 3.5-2 3 2 5 2 3.5-2 3.5-2" stroke="#1D9E75" stroke-width="1.4" stroke-linecap="round"/><path d="M2 7s1.5-2 3.5-2 3 2 5 2 3.5-2 3.5-2" stroke="#1D9E75" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feat-name">Predicción de demanda</div>
+        <div class="feat-desc">IA que anticipa saturación por historial y prepara redistribuciones antes del pico</div>
+        <span class="feat-tag" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);">fase 3</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = "";  // Flask corre en el mismo origen
+const COLORS = {
+  NORMAL:   { line:"#1D9E75", badgeBg:"rgba(29,158,117,0.15)",  badgeColor:"#1D9E75"  },
+  MODERADO: { line:"#BA7517", badgeBg:"rgba(186,117,23,0.15)",  badgeColor:"#BA7517"  },
+  CRITICO:  { line:"#E24B4A", badgeBg:"rgba(226,75,74,0.15)",   badgeColor:"#E24B4A"  },
+};
+const STOPS = { A:["stopA1","stopA2","endA"], B:["stopB1","stopB2","endB"], C:["stopC1","stopC2","endC"] };
+const LABELS = { A:"labelA", B:"labelB", C:"labelC" };
+
+let redistTotal = 0;
+
+// ── Actualizar mapa con datos del servidor ──────────────────
+function aplicarEstado(estado) {
+  let criticas = 0;
+  for (const [rid, ruta] of Object.entries(estado)) {
+    const c = COLORS[ruta.nivel] || COLORS.NORMAL;
+    document.getElementById("line" + rid).setAttribute("stroke", c.line);
+    STOPS[rid].forEach(id => document.getElementById(id)?.setAttribute("fill", c.line));
+    document.getElementById("label" + rid)?.setAttribute("fill", c.line);
+    const badge = document.getElementById("badge" + rid);
+    badge.textContent = ruta.ocupacion + "%";
+    badge.style.background = c.badgeBg;
+    badge.style.color = c.badgeColor;
+    document.getElementById("dot" + rid).style.background = c.line;
+    if (ruta.critica) criticas++;
+  }
+  document.getElementById("statSaturadas").textContent = criticas;
+  document.getElementById("statSaturadas").style.color = criticas > 0 ? "#E24B4A" : "#1D9E75";
+}
+
+// ── Añadir entrada al log ───────────────────────────────────
+function addLog(decision) {
+  const c = document.getElementById("logEntries");
+  const el = document.createElement("div");
+  el.className = "log-entry";
+  const esAlerta = decision.tipo === "ALERTA_SIN_UNIDADES";
+  const esNormal = decision.tipo === "NORMALIZACION";
+  const cls = esAlerta ? "alerta" : (decision.tipo === "REDISTRIBUCION" ? "action" : "");
+  el.innerHTML = `<span class="ts">${decision.timestamp}</span> — <span class="${cls}">${decision.tipo}</span> · Ruta ${decision.ruta} · ${decision.detalle}`;
+  c.insertBefore(el, c.firstChild);
+  while (c.children.length > 5) c.removeChild(c.lastChild);
+}
+
+// ── Animación de camión ─────────────────────────────────────
+function animarBus(id, tx, ty) {
+  const bus = document.getElementById(id);
+  bus.style.display = "block";
+  bus.style.opacity = "1";
+  bus.style.transform = "translate(0,0)";
+  bus.style.transition = "none";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bus.style.transition = "transform 2s ease-in-out, opacity 2s ease-in-out";
+    bus.style.transform = `translate(${tx}px,${ty}px)`;
+    bus.style.opacity = "0";
+    setTimeout(() => {
+      bus.style.display = "none";
+      bus.style.transition = "none";
+      bus.style.transform = "translate(0,0)";
+    }, 2100);
+  }));
+}
+
+// ── Enviar actualización al servidor ───────────────────────
+async function enviarActualizacion() {
+  const body = {
+    A: parseFloat(document.getElementById("sliderA").value),
+    B: parseFloat(document.getElementById("sliderB").value),
+    C: parseFloat(document.getElementById("sliderC").value),
+    umbral: parseFloat(document.getElementById("sliderT").value),
+  };
+  try {
+    const res = await fetch(BASE + "/actualizar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    aplicarEstado(data.estado);
+    data.decisiones.forEach(addLog);
+    redistTotal += data.decisiones.filter(d => d.tipo === "REDISTRIBUCION").length;
+    document.getElementById("statRedist").textContent = redistTotal;
+    document.getElementById("statRedist").style.color = "#06B6D4";
+  } catch(e) {
+    setStatus(false);
+  }
+}
+
+// ── Sliders → backend ───────────────────────────────────────
+let debounceTimer;
+["sliderA","sliderB","sliderC","sliderT"].forEach(id => {
+  document.getElementById(id).addEventListener("input", function() {
+    if (id === "sliderT") {
+      document.getElementById("badgeT").textContent = this.value + "%";
+    } else {
+      const rid = id.replace("slider","");
+      document.getElementById("badge"+rid).textContent = this.value + "%";
+    }
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(enviarActualizacion, 300);
+  });
+});
+
+// ── Botón simular hora pico ─────────────────────────────────
+document.getElementById("btnSim").addEventListener("click", async function() {
+  this.disabled = true;
+  this.textContent = "Simulando...";
+  try {
+    // Enviar valores actuales: el backend solo sube las rutas bajo el umbral
+    const valoresActuales = {
+      A: parseFloat(document.getElementById("sliderA").value),
+      B: parseFloat(document.getElementById("sliderB").value),
+      C: parseFloat(document.getElementById("sliderC").value),
+    };
+    const res = await fetch(BASE + "/simular_hora_pico", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(valoresActuales),
+    });
+    const data = await res.json();
+
+    // No tocar los sliders — el usuario los puso así y así deben quedar
+    aplicarEstado(data.estado);
+
+    // Animar camiones según las decisiones de redistribución
+    const redist = data.decisiones.filter(d => d.tipo === "REDISTRIBUCION");
+    redist.forEach((d, i) => {
+      setTimeout(() => {
+        const destinos = { B: { id:"busB", tx:-158, ty:76 }, C: { id:"busC", tx:154, ty:76 }, A: { id:"busB", tx:0, ty:-100 } };
+        const dest = destinos[d.ruta];
+        if (dest) animarBus(dest.id, dest.tx, dest.ty);
+        addLog(d);
+      }, i * 1200);
+    });
+
+    // También logear el resto de decisiones
+    data.decisiones.filter(d => d.tipo !== "REDISTRIBUCION").forEach(addLog);
+
+    redistTotal += redist.length;
+    document.getElementById("statRedist").textContent = redistTotal;
+
+  } catch(e) { setStatus(false); }
+  finally {
+    setTimeout(() => {
+      this.disabled = false;
+      this.textContent = "Simular hora pico";
+    }, 3500);
+  }
+});
+
+// ── Botón reset ─────────────────────────────────────────────
+document.getElementById("btnReset").addEventListener("click", async function() {
+  await fetch(BASE + "/reset", { method: "POST" });
+  redistTotal = 0;
+  document.getElementById("statRedist").textContent = "0";
+  document.getElementById("sliderA").value = 22;
+  document.getElementById("sliderB").value = 35;
+  document.getElementById("sliderC").value = 58;
+  document.getElementById("sliderT").value = 75;
+  document.getElementById("badgeT").textContent = "75%";
+  document.getElementById("logEntries").innerHTML = '<div class="log-entry"><span class="ts">--:--</span> — Sistema reiniciado</div>';
+  await cargarEstado();
+});
+
+// ── Estado de conexión ──────────────────────────────────────
+function setStatus(ok) {
+  document.getElementById("statusDot").style.background = ok ? "#1D9E75" : "#E24B4A";
+  document.getElementById("statusTxt").textContent = ok ? "conectado · Flask Python" : "sin conexión";
+}
+
+// ── Carga inicial ───────────────────────────────────────────
+async function cargarEstado() {
+  try {
+    const res = await fetch(BASE + "/estado");
+    const data = await res.json();
+    aplicarEstado(data.rutas);
+    setStatus(true);
+    data.historial.forEach(addLog);
+  } catch(e) {
+    setStatus(false);
+  }
+}
+
+cargarEstado();
+</script>
+</body>
+</html>

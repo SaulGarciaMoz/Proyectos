@@ -1,0 +1,27 @@
+# MedDiag — Requisitos
+# -------------------------------------------------------
+# Este proyecto usa ÚNICAMENTE la librería estándar de Python.
+# No se requiere pip install de ningún paquete externo.
+#
+# Dependencias internas:
+#   tkinter   — interfaz gráfica (incluido en Python estándar)
+#   sqlite3   — base de datos (incluido en Python estándar)
+#   hashlib   — hash de contraseñas (incluido en Python estándar)
+#
+# Versión mínima de Python requerida: 3.10
+# (se usan type hints con | None y list[int] introducidos en 3.10)
+#
+# -------------------------------------------------------
+# En algunas distribuciones de Linux, tkinter necesita instalarse:
+#
+#   Ubuntu/Debian:
+#     sudo apt-get install python3-tk
+#
+#   Fedora/RHEL:
+#     sudo dnf install python3-tkinter
+#
+#   macOS (con Homebrew):
+#     brew install python-tk
+#
+# En Windows y macOS con el instalador oficial de python.org,
+# tkinter ya viene incluido por defecto.
